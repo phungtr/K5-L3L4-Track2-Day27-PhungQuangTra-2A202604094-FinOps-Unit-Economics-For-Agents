@@ -1,0 +1,28 @@
+Model: qwen2.5-0.5b-instruct-q4_k_m.gguf | ngl=99 | cache-ram=8192 MiB | log: (thư mục temp)
+Token mỗi segment: system=3000, policy=4000, tools=1000, question=109, order=23
+
+layout        |  # | order | prompt | từ cache | xử lý mới | prompt_ms |  TTFT ms | hit
+stable_first  |  1 | A1    |   8138 |        0 |      8138 |    2740.9 |   2759.5 | miss
+stable_first  |  2 | B2    |   8138 |     8011 |       127 |      89.3 |    109.5 | HIT
+stable_first  |  3 | C3    |   8138 |     8011 |       127 |      92.3 |    111.5 | HIT
+stable_first  |  4 | A1    |   8138 |     8011 |       127 |      84.3 |     99.9 | HIT
+stable_first  |  5 | B2    |   8138 |     8011 |       127 |      85.8 |    101.4 | HIT
+stable_first  |  6 | D4    |   8138 |     8011 |       127 |      91.0 |    114.9 | HIT
+stable_first  |  7 | E5    |   8138 |     8011 |       127 |      88.3 |    106.8 | HIT
+stable_first  |  8 | F6    |   8138 |     8011 |       127 |      85.9 |    102.3 | HIT
+stable_first  |  9 | G7    |   8138 |     8011 |       127 |      80.9 |     84.9 | HIT
+stable_first  | 10 | H8    |   8138 |     8011 |       127 |      90.4 |    107.2 | HIT
+order_first   |  1 | A1    |   8138 |        0 |      8138 |    2745.5 |   2764.8 | miss
+order_first   |  2 | B2    |   8138 |        9 |      8129 |    2586.3 |   2626.5 | miss
+order_first   |  3 | C3    |   8138 |        9 |      8129 |    2654.5 |   2718.0 | miss
+order_first   |  4 | A1    |   8138 |     8137 |         1 |      16.4 |     76.8 | HIT
+order_first   |  5 | B2    |   8138 |     8137 |         1 |      19.9 |     75.6 | HIT
+order_first   |  6 | D4    |   8138 |        9 |      8129 |    2654.9 |   2703.4 | miss
+order_first   |  7 | E5    |   8138 |        9 |      8129 |    2664.0 |   2713.9 | miss
+order_first   |  8 | F6    |   8138 |        9 |      8129 |    2755.0 |   2814.7 | miss
+order_first   |  9 | G7    |   8138 |        9 |      8129 |    2710.8 |   2774.8 | miss
+order_first   | 10 | H8    |   8138 |        9 |      8129 |    2651.2 |   2715.6 | miss
+
+layout        | hit/miss | hit rate | TB token xử lý |  TTFT TB | TTFT trung vị | TTFT hit | TTFT miss
+stable_first  |   9/1    |      90% |            928 |      370 |           107 |      104 |      2760
+order_first   |   2/8    |      20% |           6504 |     2198 |          2715 |       76 |      2729

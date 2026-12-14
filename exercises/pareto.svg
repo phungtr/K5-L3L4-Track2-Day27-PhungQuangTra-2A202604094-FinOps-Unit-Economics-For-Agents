@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Đường Pareto cascade Haiku → Sonnet</title>
+<desc id="d">Cost per resolved ticket (trục x) so với resolution rate (trục y) cho các ngưỡng confidence 0.0 đến 1.0; ngưỡng 0.6 là ngưỡng rẻ nhất qua gate 90%. Dữ liệu: pareto.csv.</desc>
+<style>
+  .bg{fill:#ffffff} .grid{stroke:#e6e6e6;stroke-width:1} .axis{stroke:#bdbdbd;stroke-width:1}
+  .t1{fill:#191919} .t2{fill:#666666} .gate{stroke:#666666;stroke-width:1.5;stroke-dasharray:6 4}
+  .s1{fill:#257de0} .s1l{stroke:#257de0;stroke-width:2;fill:none} .s2{fill:#f47230}
+  .ring{stroke:#ffffff;stroke-width:2} .hl{fill:none;stroke:#191919;stroke-width:1.5}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#191919} .grid{stroke:#2e2e2e} .axis{stroke:#4a4a4a}
+    .t1{fill:#efefef} .t2{fill:#9c9c9c} .gate{stroke:#9c9c9c}
+    .s1{fill:#338ced} .s1l{stroke:#338ced} .s2{fill:#e76624} .ring{stroke:#191919} .hl{stroke:#efefef}
+  }
+</style>
+<rect class="bg" width="760" height="460"/>
+<text class="t1" x="78" y="26" font-size="16" font-weight="600">Cascade Haiku → Sonnet: cost per resolved vs resolution</text>
+<text class="t2" x="78" y="46" font-size="12">1.000 ticket eval giả lập, human_cost_usd = 0 · mọi điểm cascade đều nằm trên đường Pareto</text>
+<line class="grid" x1="78.0" y1="64" x2="78.0" y2="398"/>
+<text class="t2" x="78.0" y="416" font-size="11" text-anchor="middle">$0.000</text>
+<line class="grid" x1="184.4" y1="64" x2="184.4" y2="398"/>
+<text class="t2" x="184.4" y="416" font-size="11" text-anchor="middle">$0.002</text>
+<line class="grid" x1="290.8" y1="64" x2="290.8" y2="398"/>
+<text class="t2" x="290.8" y="416" font-size="11" text-anchor="middle">$0.004</text>
+<line class="grid" x1="397.2" y1="64" x2="397.2" y2="398"/>
+<text class="t2" x="397.2" y="416" font-size="11" text-anchor="middle">$0.006</text>
+<line class="grid" x1="503.6" y1="64" x2="503.6" y2="398"/>
+<text class="t2" x="503.6" y="416" font-size="11" text-anchor="middle">$0.008</text>
+<line class="grid" x1="610.0" y1="64" x2="610.0" y2="398"/>
+<text class="t2" x="610.0" y="416" font-size="11" text-anchor="middle">$0.010</text>
+<line class="grid" x1="78" y1="398.0" x2="610" y2="398.0"/>
+<text class="t2" x="70" y="402.0" font-size="11" text-anchor="end">80%</text>
+<line class="grid" x1="78" y1="314.5" x2="610" y2="314.5"/>
+<text class="t2" x="70" y="318.5" font-size="11" text-anchor="end">85%</text>
+<line class="grid" x1="78" y1="231.0" x2="610" y2="231.0"/>
+<text class="t2" x="70" y="235.0" font-size="11" text-anchor="end">90%</text>
+<line class="grid" x1="78" y1="147.5" x2="610" y2="147.5"/>
+<text class="t2" x="70" y="151.5" font-size="11" text-anchor="end">95%</text>
+<line class="grid" x1="78" y1="64.0" x2="610" y2="64.0"/>
+<text class="t2" x="70" y="68.0" font-size="11" text-anchor="end">100%</text>
+<line class="axis" x1="78" y1="398" x2="610" y2="398"/>
+<text class="t2" x="344.0" y="444" font-size="12" text-anchor="middle">Cost per resolved ticket (USD)</text>
+<text class="t2" x="18" y="231.0" font-size="12" text-anchor="middle" transform="rotate(-90 18 231.0)">Resolution rate</text>
+<line class="gate" x1="78" y1="231.0" x2="610" y2="231.0"/>
+<text class="t2" x="606" y="246.0" font-size="11" text-anchor="end">Eval gate 90%</text>
+<path class="s1l" d="M104.2,367.9 L104.2,367.9 L104.2,367.9 L104.2,367.9 L131.9,319.5 L155.0,274.4 L184.1,222.7 L210.6,167.5 L284.7,112.4 L407.9,97.4 L535.3,92.4"/>
+<g><title>ngưỡng 0.0–0.3: resolution 81.8%, escalate 0.0%, $0.00049/resolved</title>
+<circle cx="104.2" cy="367.9" r="12" fill="transparent"/>
+<circle class="s1 ring" cx="104.2" cy="367.9" r="5"/></g>
+<text class="t1" x="116.2" y="371.9" font-size="11">0.0–0.3</text>
+<g><title>ngưỡng 0.4: resolution 84.7%, escalate 5.6%, $0.00101/resolved</title>
+<circle cx="131.9" cy="319.5" r="12" fill="transparent"/>
+<circle class="s1 ring" cx="131.9" cy="319.5" r="5"/></g>
+<text class="t1" x="143.9" y="323.5" font-size="11">0.4</text>
+<g><title>ngưỡng 0.5: resolution 87.4%, escalate 10.7%, $0.00145/resolved</title>
+<circle cx="155.0" cy="274.4" r="12" fill="transparent"/>
+<circle class="s1 ring" cx="155.0" cy="274.4" r="5"/></g>
+<g><title>ngưỡng 0.6: resolution 90.5%, escalate 17.4%, $0.00199/resolved</title>
+<circle cx="184.1" cy="222.7" r="12" fill="transparent"/>
+<circle class="s1 ring" cx="184.1" cy="222.7" r="5"/></g>
+<circle class="hl" cx="184.1" cy="222.7" r="9"/>
+<text class="t1" x="196.1" y="226.7" font-size="11" font-weight="600">0.6 (chọn)</text>
+<g><title>ngưỡng 0.7: resolution 93.8%, escalate 24.0%, $0.00249/resolved</title>
+<circle cx="210.6" cy="167.5" r="12" fill="transparent"/>
+<circle class="s1 ring" cx="210.6" cy="167.5" r="5"/></g>
+<g><title>ngưỡng 0.8: resolution 97.1%, escalate 42.0%, $0.00388/resolved</title>
+<circle cx="284.7" cy="112.4" r="12" fill="transparent"/>
+<circle class="s1 ring" cx="284.7" cy="112.4" r="5"/></g>
+<text class="t1" x="288.7" y="132.4" font-size="11">0.8</text>
+<g><title>ngưỡng 0.9: resolution 98.0%, escalate 70.7%, $0.00620/resolved</title>
+<circle cx="407.9" cy="97.4" r="12" fill="transparent"/>
+<circle class="s1 ring" cx="407.9" cy="97.4" r="5"/></g>
+<g><title>ngưỡng 1.0: resolution 98.3%, escalate 100.0%, $0.00860/resolved</title>
+<circle cx="535.3" cy="92.4" r="12" fill="transparent"/>
+<circle class="s1 ring" cx="535.3" cy="92.4" r="5"/></g>
+<text class="t1" x="547.3" y="96.4" font-size="11">1.0</text>
+<g><title>100% Sonnet: resolution 98.3%, $0.00819/resolved</title>
+<circle cx="513.5" cy="92.4" r="12" fill="transparent"/>
+<path class="s2 ring" d="M513.5,85.4 L520.5,92.4 L513.5,99.4 L506.5,92.4 Z"/></g>
+<text class="t1" x="509.5" y="78.4" font-size="11" text-anchor="middle">100% Sonnet</text>
+<circle class="s1 ring" cx="637" cy="72" r="5"/>
+<text class="t1" x="648" y="76" font-size="12">Cascade</text>
+<text class="t2" x="648" y="91" font-size="11">theo ngưỡng</text>
+<path class="s2 ring" d="M637,105 L644,112 L637,119 L630,112 Z"/>
+<text class="t1" x="648" y="116" font-size="12">Baseline</text>
+<line class="gate" x1="630" y1="142" x2="644" y2="142"/>
+<text class="t1" x="648" y="146" font-size="12">Gate 90%</text>
+<circle class="hl" cx="637" cy="170" r="7"/>
+<text class="t1" x="648" y="174" font-size="12">Ngưỡng chọn</text>
+<text class="t2" x="630" y="212" font-size="11">Ngưỡng 0.6:</text>
+<text class="t2" x="630" y="228" font-size="11">−75.6% cost/resolved</text>
+<text class="t2" x="630" y="244" font-size="11">so với 100% Sonnet</text>
+</svg>

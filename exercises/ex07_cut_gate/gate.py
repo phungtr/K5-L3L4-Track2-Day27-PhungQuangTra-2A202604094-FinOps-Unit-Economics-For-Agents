@@ -40,8 +40,14 @@ def percentile(values, p):
 
     values rỗng hoặc p ngoài khoảng (0, 100] -> raise ValueError.
     """
-    # TODO 1
-    raise NotImplementedError("TODO 1: percentile")
+    if not values:
+        raise ValueError("percentile: values rỗng")
+    if not (0 < p <= 100):
+        raise ValueError(f"percentile: p={p} ngoài khoảng (0, 100]")
+    ordered = sorted(values)
+    # Nhân trước rồi chia để tránh sai số float (0.95 × 20 = 18.999…).
+    k = max(1, math.ceil(p * len(ordered) / 100))
+    return ordered[k - 1]
 
 
 def validate_cut(baseline, candidate, slo):
@@ -55,8 +61,18 @@ def validate_cut(baseline, candidate, slo):
 
     passed = True khi reasons rỗng.
     """
-    # TODO 2
-    raise NotImplementedError("TODO 2: validate_cut")
+    reasons = []
+    if candidate["eval_score"] < slo["min_eval_score"]:
+        reasons.append("eval_below_min")
+    if baseline["eval_score"] - candidate["eval_score"] > slo["max_eval_drop"]:
+        reasons.append("eval_regression")
+    if percentile(candidate["latency_ms"], 95) > slo["p95_latency_ms"]:
+        reasons.append("latency_p95")
+    if percentile(candidate["ttft_ms"], 95) > slo["p95_ttft_ms"]:
+        reasons.append("ttft_p95")
+    if candidate["cost_per_resolved"] >= baseline["cost_per_resolved"]:
+        reasons.append("no_savings")
+    return not reasons, reasons
 
 
 def main(argv=None) -> int:

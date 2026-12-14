@@ -1,0 +1,31 @@
+Embedding thật: gemini-embedding-001
+
+  thật | trigram | nhãn         | cặp
+ 0.996 |   0.924 | cùng đáp án  | Shop có giao hàng vào chủ nhật không?  ||  Shop có giao hàng chủ nhật không?
+ 0.978 |   0.832 | cùng đáp án  | Bao lâu thì nhận được hoàn tiền?  ||  Hoàn tiền mất bao lâu thì nhận được?
+ 0.976 |   0.767 | cùng đáp án  | Phí ship nội thành là bao nhiêu?  ||  Phí ship nội thành bao nhiêu vậy shop?
+ 0.970 |   0.821 | cùng đáp án  | Giờ làm việc của tổng đài là mấy giờ?  ||  Tổng đài làm việc từ mấy giờ?
+ 0.963 |   0.597 | cùng đáp án  | Đơn hàng giao trong bao lâu?  ||  Bao lâu thì đơn hàng được giao?
+ 0.950 |   0.826 | KHÁC đáp án  | Hủy đơn #55501 giúp tôi  ||  Hủy đơn #55510 giúp tôi
+ 0.950 |   0.796 | cùng đáp án  | Có hỗ trợ trả góp không?  ||  Shop có hỗ trợ trả góp không vậy?
+ 0.946 |   0.728 | cùng đáp án  | Tôi muốn đổi mật khẩu tài khoản  ||  Làm sao để đổi mật khẩu tài khoản?
+ 0.943 |   0.905 | KHÁC đáp án  | Đơn #91234 bị giao thiếu 1 món, xử lý sao?  ||  Đơn #91243 bị giao thiếu 1 món, xử lý sao?
+ 0.930 |   0.509 | cùng đáp án  | Chính sách đổi trả hàng lỗi như thế nào?  ||  Hàng bị lỗi thì đổi trả ra sao?
+ 0.921 |   0.915 | KHÁC đáp án  | Đổi địa chỉ giao cho đơn #30015 được không?  ||  Đổi địa chỉ giao cho đơn #30051 được không?
+ 0.918 |   0.909 | KHÁC đáp án  | Số điện thoại 0903123456 đã đặt đơn nào?  ||  Số điện thoại 0903123465 đã đặt đơn nào?
+ 0.910 |   0.907 | KHÁC đáp án  | Hoàn tiền cho đơn #77120 đã xong chưa?  ||  Hoàn tiền cho đơn #77102 đã xong chưa?
+ 0.889 |   0.900 | KHÁC đáp án  | Phí ship cho đơn #12890 là bao nhiêu?  ||  Phí ship cho đơn #12809 là bao nhiêu?
+ 0.873 |   0.892 | KHÁC đáp án  | Đơn hàng #48213 của tôi đang ở đâu?  ||  Đơn hàng #48291 của tôi đang ở đâu?
+ 0.860 |   0.930 | KHÁC đáp án  | Mã giảm giá SALE50 còn dùng được không?  ||  Mã giảm giá SALE20 còn dùng được không?
+
+trigram (offline): near-miss 0.826–0.930 (TB 0.898) | paraphrase 0.509–0.924 (TB 0.747)
+
+thật (gemini-embedding-001): near-miss 0.860–0.950 (TB 0.908) | paraphrase 0.930–0.996 (TB 0.963)
+
+ngưỡng | hits | true | false | false-hit rate | với entity guard
+  0.80 |   16 |    8 |     8 |            50% | 8 hits, 0 false
+  0.85 |   16 |    8 |     8 |            50% | 8 hits, 0 false
+  0.90 |   13 |    8 |     5 |            38% | 8 hits, 0 false
+  0.95 |    5 |    5 |     0 |             0% | 5 hits, 0 false
+  0.97 |    3 |    3 |     0 |             0% | 3 hits, 0 false
+  0.99 |    1 |    1 |     0 |             0% | 1 hits, 0 false
